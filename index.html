@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriTrade Global - Innovative Agricultural Trading Solutions</title>
+    <style>
+        /* Global Styles - Inspired by macOS and Modern Web Apps */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Header - Transparent with Blur Effect */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 12px 5%; /* Adjusted for full width with side padding */
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #007aff; /* Apple Blue */
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 24px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #1d1d1f;
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: color 0.2s ease;
+        }
+
+        nav ul li a:hover {
+            color: #007aff;
+        }
+
+        /* Hero Banner - Ultra-Modern, App-Like with Parallax and Smooth Animations */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://example.com/modern-agri-bg.jpg'); /* Replace with high-res modern agri image */
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.1);
+            transition: transform 0.5s ease-out;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            z-index: -1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5));
+            z-index: 0;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: #fff;
+            max-width: 900px;
+            padding: 24px;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: heroFadeIn 1.2s ease-out forwards;
+        }
+
+        @keyframes heroFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 32px;
+            opacity: 0.85;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 24px;
+            background-color: #007aff;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0, 122, 255, 0.2);
+        }
+
+        .cta-button:hover {
+            background-color: #0066cc;
+            box-shadow: 0 4px 8px rgba(0, 122, 255, 0.3);
+        }
+
+        .cta-button svg {
+            margin-left: 8px;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Content Sections - Styled as X (Twitter) Posts */
+        .content-feed {
+            padding: 80px 5%;
+            width: 100%;
+            max-width: 800px; /* Centered feed like X timeline */
+            margin: 0 auto;
+        }
+
+        .tweet-card {
+            background-color: #fff;
+            border: 1px solid #d2d2d7;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .tweet-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .tweet-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .tweet-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            margin-right: 12px;
+            object-fit: cover;
+        }
+
+        .tweet-user {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .tweet-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1d1d1f;
+        }
+
+        .verified {
+            margin-left: 4px;
+        }
+
+        .verified svg {
+            width: 16px;
+            height: 16px;
+            fill: #1da1f2; /* Twitter Blue */
+        }
+
+        .tweet-handle {
+            font-size: 0.875rem;
+            color: #6e6e73;
+            margin-left: 4px;
+        }
+
+        .tweet-time {
+            font-size: 0.875rem;
+            color: #6e6e73;
+            margin-left: auto;
+        }
+
+        .tweet-content {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .tweet-media {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .tweet-media img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .tweet-actions {
+            display: flex;
+            justify-content: space-between;
+            color: #6e6e73;
+            font-size: 0.875rem;
+        }
+
+        .tweet-action {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .tweet-action:hover {
+            color: #007aff;
+        }
+
+        .tweet-action svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 4px;
+        }
+
+        .tweet-action span {
+            margin-left: 4px;
+        }
+
+        /* Product Feed */
+        .product-feed {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Contact Form in Tweet Style */
+        .contact-tweet form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-tweet input, .contact-tweet textarea {
+            padding: 12px;
+            border: 1px solid #d2d2d7;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: #f5f5f7;
+        }
+
+        .contact-tweet button {
+            padding: 12px;
+            background-color: #007aff;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .contact-tweet button:hover {
+            background-color: #0066cc;
+        }
+
+        /* Additional Feed */
+        .additional-feed {
+            padding: 40px 5%;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Footer - Minimal, Full Width */
+        footer {
+            background-color: #f5f5f7;
+            color: #6e6e73;
+            text-align: center;
+            padding: 24px 5%;
+            font-size: 0.875rem;
+            border-top: 1px solid #d2d2d7;
+            width: 100%;
+        }
+
+        /* Responsiveness - Adjust for Mobile */
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            section {
+                padding: 80px 24px; /* Reset to original padding for smaller screens */
+            }
+
+            .navbar {
+                padding: 12px 24px;
+            }
+
+            footer {
+                padding: 24px;
+            }
+
+            .content-feed, .additional-feed {
+                padding: 80px 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.125rem;
+            }
+
+            nav ul li {
+                margin-left: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .cta-button {
+                padding: 10px 20px;
+            }
+
+            .tweet-avatar {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo">AgriTrade Global</a>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#news">News</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-background"></div>
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="https://example.com/advanced-agri-video.mp4" type="video/mp4">
+            <!-- Replace with actual modern, app-like video footage of agriculture innovation -->
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Revolutionizing Agricultural Trade with Cutting-Edge Solutions</h1>
+            <p>Experience the future of sustainable farming and global trading, powered by innovation and precision.</p>
+            <a href="#contact" class="cta-button">Explore Now <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" /></svg></a>
+        </div>
+    </section>
+
+    <div class="content-feed" id="about">
+        <!-- About Us as Tweet Card -->
+        <div class="tweet-card">
+            <div class="tweet-header">
+                <img src="https://images.pexels.com/photos/3903200/pexels-photo-3903200.jpeg" alt="AgriTrade Global Avatar" class="tweet-avatar">
+                <div class="tweet-user">
+                    <span class="tweet-name">AgriTrade Global</span>
+                    <span class="verified"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-4-3.81-4-.63 0-1.21.18-1.71.48-.67-.408-1.43-.62-2.23-.62-2.21 0-4 1.79-4 4 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 2.21 1.79 4 4 4 .8 0 1.56-.21 2.23-.62.5.3 1.08.48 1.71.48 2.1 0 3.81-1.79 3.81-4 0-.495-.084-.965-.238-1.4 1.273-.65 2.148-2.02 2.148-3.6zm-10 6.5c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm-1 5.5l-2.5-2.5 1.41-1.41 1.09 1.09 2.91-2.91 1.41 1.41-4.32 4.32z"/></svg></span>
+                    <span class="tweet-handle">@AgriTradeGlobal</span>
+                </div>
+                <span class="tweet-time">· Jan 1, 2026</span>
+            </div>
+            <div class="tweet-content">
+                At AgriTrade Global, we specialize in the international trade of food products, connecting high-quality producers with global markets. Our mission is to connect farmers with global markets, ensuring sustainability and top-tier quality in every transaction. #AgriTrade #SustainableFarming #Twitter
+            </div>
+            <div class="tweet-media">
+                <img src="https://www.worldhistory.org/uploads/images/15457.png" alt="About Us Image">
+            </div>
+            <div class="tweet-actions">
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>Reply <span>3</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14V6a2 2 0 00-2-2H7a2 2 0 00-2 2v8m14 0a2 2 0 012 2v2H5v-2a2 2 0 012-2m14 0H5"/></svg>Repost <span>5</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Like <span>12</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-feed" id="products">
+        <!-- Products as Multiple Tweet Cards -->
+        <div class="tweet-card">
+            <div class="tweet-header">
+                <img src="https://images.pexels.com/photos/3903200/pexels-photo-3903200.jpeg" alt="AgriTrade Global Avatar" class="tweet-avatar">
+                <div class="tweet-user">
+                    <span class="tweet-name">AgriTrade Global</span>
+                    <span class="verified"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-4-3.81-4-.63 0-1.21.18-1.71.48-.67-.408-1.43-.62-2.23-.62-2.21 0-4 1.79-4 4 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 2.21 1.79 4 4 4 .8 0 1.56-.21 2.23-.62.5.3 1.08.48 1.71.48 2.1 0 3.81-1.79 3.81-4 0-.495-.084-.965-.238-1.4 1.273-.65 2.148-2.02 2.148-3.6zm-10 6.5c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm-1 5.5l-2.5-2.5 1.41-1.41 1.09 1.09 2.91-2.91 1.41 1.41-4.32 4.32z"/></svg></span>
+                    <span class="tweet-handle">@AgriTradeGlobal</span>
+                </div>
+                <span class="tweet-time">· Jan 15, 2026</span>
+            </div>
+            <div class="tweet-content">
+                Exporting the freshest apples from our premium orchards! Perfect for international markets. #FruitExport #Apples #Twitter
+            </div>
+            <div class="tweet-media">
+                <img src="https://images.pexels.com/photos/3903200/pexels-photo-3903200.jpeg" alt="Apples">
+            </div>
+            <div class="tweet-actions">
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>Reply <span>4</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14V6a2 2 0 00-2-2H7a2 2 0 00-2 2v8m14 0a2 2 0 012 2v2H5v-2a2 2 0 012-2m14 0H5"/></svg>Repost <span>7</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Like <span>15</span></div>
+            </div>
+        </div>
+
+        <div class="tweet-card">
+            <div class="tweet-header">
+                <img src="https://images.pexels.com/photos/3903200/pexels-photo-3903200.jpeg" alt="AgriTrade Global Avatar" class="tweet-avatar">
+                <div class="tweet-user">
+                    <span class="tweet-name">AgriTrade Global</span>
+                    <span class="verified"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-4-3.81-4-.63 0-1.21.18-1.71.48-.67-.408-1.43-.62-2.23-.62-2.21 0-4 1.79-4 4 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 2.21 1.79 4 4 4 .8 0 1.56-.21 2.23-.62.5.3 1.08.48 1.71.48 2.1 0 3.81-1.79 3.81-4 0-.495-.084-.965-.238-1.4 1.273-.65 2.148-2.02 2.148-3.6zm-10 6.5c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm-1 5.5l-2.5-2.5 1.41-1.41 1.09 1.09 2.91-2.91 1.41 1.41-4.32 4.32z"/></svg></span>
+                    <span class="tweet-handle">@AgriTradeGlobal</span>
+                </div>
+                <span class="tweet-time">· Jan 10, 2026</span>
+            </div>
+            <div class="tweet-content">
+                Our greenhouse tomatoes are grown with sustainable practices and exported worldwide. High quality guaranteed! #GreenhouseProducts #Tomatoes #Twitter
+            </div>
+            <div class="tweet-media">
+                <img src="https://live.staticflickr.com/2565/3963507636_46fa9df9d6_b.jpg" alt="Tomatoes">
+            </div>
+            <div class="tweet-actions">
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>Reply <span>6</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14V6a2 2 0 00-2-2H7a2 2 0 00-2 2v8m14 0a2 2 0 012 2v2H5v-2a2 2 0 012-2m14 0H5"/></svg>Repost <span>8</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Like <span>20</span></div>
+            </div>
+        </div>
+
+        <div class="tweet-card">
+            <div class="tweet-header">
+                <img src="https://images.pexels.com/photos/3903200/pexels-photo-3903200.jpeg" alt="AgriTrade Global Avatar" class="tweet-avatar">
+                <div class="tweet-user">
+                    <span class="tweet-name">AgriTrade Global</span>
+                    <span class="verified"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-4-3.81-4-.63 0-1.21.18-1.71.48-.67-.408-1.43-.62-2.23-.62-2.21 0-4 1.79-4 4 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 2.21 1.79 4 4 4 .8 0 1.56-.21 2.23-.62.5.3 1.08.48 1.71.48 2.1 0 3.81-1.79 3.81-4 0-.495-.084-.965-.238-1.4 1.273-.65 2.148-2.02 2.148-3.6zm-10 6.5c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm-1 5.5l-2.5-2.5 1.41-1.41 1.09 1.09 2.91-2.91 1.41 1.41-4.32 4.32z"/></svg></span>
+                    <span class="tweet-handle">@AgriTradeGlobal</span>
+                </div>
+                <span class="tweet-time">· Jan 5, 2026</span>
+            </div>
+            <div class="tweet-content">
+                Importing exotic mangoes from top producers. Fresh and ready for your market! #FruitImport #Mangoes #Twitter
+            </div>
+            <div class="tweet-media">
+                <img src="https://toptropicals.com/pics/telegram/2024/8/AgACAgIAAx0Cfn1i9wACA_tmq91ZajrknxByrE1VfM5cHH_jWAAC9OQxGz1R6EinC_Mh1YGnIQEAAwIAA3kAAzQE.jpg" alt="Mangoes">
+            </div>
+            <div class="tweet-actions">
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>Reply <span>2</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14V6a2 2 0 00-2-2H7a2 2 0 00-2 2v8m14 0a2 2 0 012 2v2H5v-2a2 2 0 012-2m14 0H5"/></svg>Repost <span>4</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Like <span>10</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="additional-feed" id="services">
+        <!-- Additional Services as Tweet Cards -->
+        <div class="tweet-card">
+            <div class="tweet-header">
+                <img src="https://images.pexels.com/photos/3903200/pexels-photo-3903200.jpeg" alt="AgriTrade Global Avatar" class="tweet-avatar">
+                <div class="tweet-user">
+                    <span class="tweet-name">AgriTrade Global</span>
+                    <span class="verified"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-4-3.81-4-.63 0-1.21.18-1.71.48-.67-.408-1.43-.62-2.23-.62-2.21 0-4 1.79-4 4 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 2.21 1.79 4 4 4 .8 0 1.56-.21 2.23-.62.5.3 1.08.48 1.71.48 2.1 0 3.81-1.79 3.81-4 0-.495-.084-.965-.238-1.4 1.273-.65 2.148-2.02 2.148-3.6zm-10 6.5c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm-1 5.5l-2.5-2.5 1.41-1.41 1.09 1.09 2.91-2.91 1.41 1.41-4.32 4.32z"/></svg></span>
+                    <span class="tweet-handle">@AgriTradeGlobal</span>
+                </div>
+                <span class="tweet-time">· Dec 20, 2025</span>
+            </div>
+            <div class="tweet-content">
+                Our export services ensure seamless delivery of fruits and greenhouse products to international clients. From logistics to quality control, we've got you covered. #ExportServices #Twitter
+            </div>
+            <div class="tweet-media">
+                <img src="https://s3.mordorintelligence.com/agriculture-in-bahrain-industry/agriculture-in-bahrain-industry-Bahrain-Agriculture-Market-Market-Share-by-Fruits-2024-1764343045252.webp" alt="Export Services">
+            </div>
+            <div class="tweet-actions">
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>Reply <span>5</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14V6a2 2 0 00-2-2H7a2 2 0 00-2 2v8m14 0a2 2 0 012 2v2H5v-2a2 2 0 012-2m14 0H5"/></svg>Repost <span>9</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Like <span>18</span></div>
+            </div>
+        </div>
+
+        <div class="tweet-card">
+            <div class="tweet-header">
+                <img src="https://images.pexels.com/photos/3903200/pexels-photo-3903200.jpeg" alt="AgriTrade Global Avatar" class="tweet-avatar">
+                <div class="tweet-user">
+                    <span class="tweet-name">AgriTrade Global</span>
+                    <span class="verified"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-4-3.81-4-.63 0-1.21.18-1.71.48-.67-.408-1.43-.62-2.23-.62-2.21 0-4 1.79-4 4 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 2.21 1.79 4 4 4 .8 0 1.56-.21 2.23-.62.5.3 1.08.48 1.71.48 2.1 0 3.81-1.79 3.81-4 0-.495-.084-.965-.238-1.4 1.273-.65 2.148-2.02 2.148-3.6zm-10 6.5c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm-1 5.5l-2.5-2.5 1.41-1.41 1.09 1.09 2.91-2.91 1.41 1.41-4.32 4.32z"/></svg></span>
+                    <span class="tweet-handle">@AgriTradeGlobal</span>
+                </div>
+                <span class="tweet-time">· Dec 15, 2025</span>
+            </div>
+            <div class="tweet-content">
+                Importing the best tropical fruits to meet local demands. Partner with us for reliable supply chains. #ImportServices #TropicalFruits #Twitter
+            </div>
+            <div class="tweet-media">
+                <img src="https://s3.mordorintelligence.com/middle-east-and-africa-plant-growth-regulators-market/middle-east-and-africa-plant-growth-regulators-market-Middle-East-And-Africa-Plant-Growth-Regulators-Market-Market-Share-by-Formulation-2024-1757399856651.webp" alt="Import Services">
+            </div>
+            <div class="tweet-actions">
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>Reply <span>3</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14V6a2 2 0 00-2-2H7a2 2 0 00-2 2v8m14 0a2 2 0 012 2v2H5v-2a2 2 0 012-2m14 0H5"/></svg>Repost <span>6</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Like <span>14</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="additional-feed" id="news">
+        <!-- News/Updates as Tweet Cards -->
+        <div class="tweet-card">
+            <div class="tweet-header">
+                <img src="https://images.pexels.com/photos/3903200/pexels-photo-3903200.jpeg" alt="AgriTrade Global Avatar" class="tweet-avatar">
+                <div class="tweet-user">
+                    <span class="tweet-name">AgriTrade Global</span>
+                    <span class="verified"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-4-3.81-4-.63 0-1.21.18-1.71.48-.67-.408-1.43-.62-2.23-.62-2.21 0-4 1.79-4 4 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 2.21 1.79 4 4 4 .8 0 1.56-.21 2.23-.62.5.3 1.08.48 1.71.48 2.1 0 3.81-1.79 3.81-4 0-.495-.084-.965-.238-1.4 1.273-.65 2.148-2.02 2.148-3.6zm-10 6.5c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm-1 5.5l-2.5-2.5 1.41-1.41 1.09 1.09 2.91-2.91 1.41 1.41-4.32 4.32z"/></svg></span>
+                    <span class="tweet-handle">@AgriTradeGlobal</span>
+                </div>
+                <span class="tweet-time">· Jan 25, 2026</span>
+            </div>
+            <div class="tweet-content">
+                Exciting news! We've expanded our greenhouse facilities for better production of export-ready vegetables. Stay tuned for more updates. #AgriNews #GreenhouseExpansion #Twitter
+            </div>
+            <div class="tweet-media">
+                <img src="https://images.rawpixel.com/image_social_landscape/cHJpdmF0ZS9sci9pbWFnZXMvd2Vi c2l0ZS8yMDIyLTExL2ZsNTE2Njg0OTMwNjQtaW1hZ2UuanBn.jpg" alt="News Image 1">
+            </div>
+            <div class="tweet-actions">
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>Reply <span>8</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14V6a2 2 0 00-2-2H7a2 2 0 00-2 2v8m14 0a2 2 0 012 2v2H5v-2a2 2 0 012-2m14 0H5"/></svg>Repost <span>12</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Like <span>25</span></div>
+            </div>
+        </div>
+
+        <div class="tweet-card">
+            <div class="tweet-header">
+                <img src="https://images.pexels.com/photos/3903200/pexels-photo-3903200.jpeg" alt="AgriTrade Global Avatar" class="tweet-avatar">
+                <div class="tweet-user">
+                    <span class="tweet-name">AgriTrade Global</span>
+                    <span class="verified"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-4-3.81-4-.63 0-1.21.18-1.71.48-.67-.408-1.43-.62-2.23-.62-2.21 0-4 1.79-4 4 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 2.21 1.79 4 4 4 .8 0 1.56-.21 2.23-.62.5.3 1.08.48 1.71.48 2.1 0 3.81-1.79 3.81-4 0-.495-.084-.965-.238-1.4 1.273-.65 2.148-2.02 2.148-3.6zm-10 6.5c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm-1 5.5l-2.5-2.5 1.41-1.41 1.09 1.09 2.91-2.91 1.41 1.41-4.32 4.32z"/></svg></span>
+                    <span class="tweet-handle">@AgriTradeGlobal</span>
+                </div>
+                <span class="tweet-time">· Jan 20, 2026</span>
+            </div>
+            <div class="tweet-content">
+                Partnering with new suppliers for importing rare fruits. Enhancing our portfolio for diverse customer needs. #FruitTrade #NewPartnerships #Twitter
+            </div>
+            <div class="tweet-media">
+                <img src="https://s3.mordorintelligence.com/kiwi-fruit-market/kiwi-fruit-market-Kiwi-Fruit-Market-CAGR--Growth-Rate-by-Region-2026---2031-1767010214629.webp" alt="News Image 2">
+            </div>
+            <div class="tweet-actions">
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>Reply <span>4</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14V6a2 2 0 00-2-2H7a2 2 0 00-2 2v8m14 0a2 2 0 012 2v2H5v-2a2 2 0 012-2m14 0H5"/></svg>Repost <span>10</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Like <span>22</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-feed contact-tweet" id="contact">
+        <!-- Contact as Tweet Card with Form -->
+        <div class="tweet-card">
+            <div class="tweet-header">
+                <img src="https://images.pexels.com/photos/3903200/pexels-photo-3903200.jpeg" alt="AgriTrade Global Avatar" class="tweet-avatar">
+                <div class="tweet-user">
+                    <span class="tweet-name">AgriTrade Global</span>
+                    <span class="verified"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-4-3.81-4-.63 0-1.21.18-1.71.48-.67-.408-1.43-.62-2.23-.62-2.21 0-4 1.79-4 4 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 2.21 1.79 4 4 4 .8 0 1.56-.21 2.23-.62.5.3 1.08.48 1.71.48 2.1 0 3.81-1.79 3.81-4 0-.495-.084-.965-.238-1.4 1.273-.65 2.148-2.02 2.148-3.6zm-10 6.5c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm-1 5.5l-2.5-2.5 1.41-1.41 1.09 1.09 2.91-2.91 1.41 1.41-4.32 4.32z"/></svg></span>
+                    <span class="tweet-handle">@AgriTradeGlobal</span>
+                </div>
+                <span class="tweet-time">· Always Open</span>
+            </div>
+            <div class="tweet-content">
+                Ready to discuss your fruit export/import needs? Drop us a message below! We're here to help with greenhouse products and more. #ContactUs #Twitter
+            </div>
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="4" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+            <div class="tweet-actions">
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>Reply <span>0</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14V6a2 2 0 00-2-2H7a2 2 0 00-2 2v8m14 0a2 2 0 012 2v2H5v-2a2 2 0 012-2m14 0H5"/></svg>Repost <span>0</span></div>
+                <div class="tweet-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Like <span>0</span></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 AgriTrade Global. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Parallax Effect for Hero Background
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.pageYOffset;
+            document.querySelector('.hero-background').style.transform = `translateY(${scrollPosition * 0.5}px) scale(1.1)`;
+        });
+    </script>
+
+</body>
+</html>
